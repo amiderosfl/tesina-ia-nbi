@@ -1,0 +1,6 @@
+# Microdatos e intermedios locales (no se publican)
+datos/intermedios/
+
+# Archivos temporales
+.ipynb_checkpoints/
+__pycache__/

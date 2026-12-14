@@ -1,0 +1,10 @@
+﻿componente,indicador,enemdu,cpv,umbral_carencia,diferencias
+Dependencia económica,Escolaridad del jefe/a,"p10a, p10b (años según sintaxis INEC); p04 = 1",ESCOLA (variable oficial); P01 = 1,Menos de 3 años (sintaxis); el documento dice 3 o menos,"El censo usa la escolaridad oficial calculada por el INEC; la ENEMDU, la sintaxis del NBI"
+Dependencia económica,Ocupados de 15 años o más,condact 1-6; p03 ≥ 15,CONDACT1 = 2; P03 ≥ 15,"Más de 3 personas por ocupado, o ningún ocupado (sintaxis)",El documento no menciona el caso sin ocupados; se sigue la sintaxis
+Niños en edad escolar,Asistencia a clases,p07 = 2; p03 6-12,P15 = 2; P03 6-12,Al menos un niño de 6 a 12 años que no asiste,Sin diferencias
+Materiales de la vivienda,Piso,"vi04a 7-8 (tierra, otro)","V07 7-8 (tierra, otro)",Tierra u otro material,Sin diferencias
+Materiales de la vivienda,Paredes,"vi05a 6-7 (caña o estera, otra)","V05 7-8 (caña no revestida, otro)","Caña no revestida o estera, u otro material",Categorías equivalentes con distinta redacción
+Servicios básicos,Eliminación de excretas,"vi09 3-5 (pozo ciego, letrina, no tiene)","V11 4-7 (pozo ciego, descarga directa, letrina, no tiene)","Pozo ciego, descarga directa, letrina o no tiene",En la ENEMDU la descarga directa queda dentro de 'no tiene'; el biodigestor solo existe en el censo (no es carencia)
+Servicios básicos,Fuente de agua (armonizada),"vi10 4-7 (carro, pozo, río o vertiente, otro)","V10 3-5 (pozo, carro o tanquero, otras fuentes)","Pozo, carro o tanquero, río, vertiente u otras","La sintaxis ENEMDU también cuenta la pila o llave pública (vi10 = 2), sin categoría equivalente en el censo; se excluye del NBI armonizado"
+Servicios básicos,Recepción del agua,vi10a 2-4 (no usada por la sintaxis ENEMDU),V09 2-4 (regla oficial del censo),Tubería fuera de la vivienda o no recibe por tubería,Existe en ambas fuentes con las mismas categorías; solo la regla del censo la usa
+Hacinamiento,Personas por dormitorio,numper / vi07 (0 = 1),personas del hogar / H01 (0 = 1),Más de 3 personas por dormitorio,Sin diferencias

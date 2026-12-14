@@ -1,0 +1,42 @@
+﻿variable,descripcion,tipo,rol,enemdu,cpv
+id,Identificador secuencial del hogar (sin claves del INEC),int64,identificador,-,-
+fuente,Fuente de datos,object,identificador,ENEMDU 2022,CPV 2022 Quito
+provincia,"Código de provincia (DPA, 2 dígitos)",object,territorio,ciudad[:2],PARROQ[:2]
+canton,"Código de cantón (DPA, 4 dígitos); grupos de la validación cruzada",object,territorio,ciudad[:4],PARROQ[:4]
+parroquia,"Código de parroquia (DPA, 6 dígitos)",object,territorio,ciudad,PARROQ
+zona,Código de zona censal (parroquia + zona),string,territorio,no disponible,PARROQ + I04
+sector,Código de sector censal (parroquia + zona + sector),string,territorio,no disponible,PARROQ + I04 + I05
+mes,Mes de la visita conservada,int64,descriptivo,mes,no aplica
+fexp,Factor de expansión anual (solo para tasas descriptivas),float64,peso,fexp,no aplica
+jefe_sexo,Sexo de la persona de referencia,object,predictor E2 (hogar),p02 (p04 = 1),P02 (P01 = 1)
+jefe_edad,Edad de la persona de referencia (años),int64,predictor E2 (hogar),p03,P03
+jefe_etnia,Autoidentificación de la persona de referencia,object,predictor E2 (hogar),p15: 1 indígena; 2-4 afro; 5 montuvia; 6-7 blanca/mestiza; 8 otra,P11R: 1 indígena; 2 afro; 3 montuvia; 4-5 blanca/mestiza; 6 otra
+techo,Material predominante del techo,object,predictor E2 (hogar),vi03a,V03
+estado_techo,Estado del techo,object,predictor E2 (hogar),vi03b,V04
+combustible,Combustible principal para cocinar,object,predictor E2 (hogar),vi08: 1 gas; 2 leña; 3 electricidad; 4 otro,H05: 1-2 gas; 3 electricidad; 4 leña; 5-7 otro o ninguno
+electricidad_red,Energía eléctrica de la red pública,object,predictor E2 (hogar),vi12 = 1,V12 = 1
+cocina_exclusiva,Cuarto o espacio exclusivo para cocinar,object,predictor E2 (hogar),vi07b,H02
+tenencia,"Tenencia de la vivienda (propia, arrendada, cedida u otra)",object,predictor E2 (hogar),vi14: 1-2 arrendada; 3-4 propia; 5-7 cedida u otra,H09: 1-3 propia; 4 arrendada; 5-6 cedida u otra
+tipo_parroquia,Cabecera cantonal o parroquia rural,object,predictor E2 (territorio),ciudad termina en 50,PARROQ termina en 50
+region,Región natural según la provincia,object,predictor E2 (territorio),ciudad[:2],PARROQ[:2]
+ctx_internet,% de hogares de la parroquia con internet fijo (H1004),float64,"predictor E2 (contexto parroquial, CPV 2022)",unión por ciudad,unión por PARROQ
+ctx_computadora,% de hogares de la parroquia con computadora (H1005),float64,"predictor E2 (contexto parroquial, CPV 2022)",unión por ciudad,unión por PARROQ
+ctx_automovil,% de hogares de la parroquia con automóvil o camioneta (H1011),float64,"predictor E2 (contexto parroquial, CPV 2022)",unión por ciudad,unión por PARROQ
+ctx_jef_femenina,% de hogares de la parroquia con jefatura femenina,float64,"predictor E2 (contexto parroquial, CPV 2022)",unión por ciudad,unión por PARROQ
+ctx_monoparental,% de hogares monoparentales de la parroquia (sin cónyuge y con hijos/as menores de 18 años),float64,"predictor E2 (contexto parroquial, CPV 2022)",unión por ciudad,unión por PARROQ
+ctx_indigena,% de personas de la parroquia que se autoidentifican indígenas,float64,"predictor E2 (contexto parroquial, CPV 2022)",unión por ciudad,unión por PARROQ
+ctx_afro,% de personas de la parroquia que se autoidentifican afroecuatorianas,float64,"predictor E2 (contexto parroquial, CPV 2022)",unión por ciudad,unión por PARROQ
+ctx_superior,% de personas de 25 años o más de la parroquia con educación superior (P17R ≥ 8),float64,"predictor E2 (contexto parroquial, CPV 2022)",unión por ciudad,unión por PARROQ
+ctx_agro,% de ocupados de 15 años o más de la parroquia en agricultura (RAMA1 = 1),float64,"predictor E2 (contexto parroquial, CPV 2022)",unión por ciudad,unión por PARROQ
+ctx_log_hogares,Logaritmo del número de hogares de la parroquia,float64,"predictor E2 (contexto parroquial, CPV 2022)",unión por ciudad,unión por PARROQ
+nbi,"Pobreza por NBI armonizada, con recepción del agua (1 = pobre)",int64,variable objetivo,regla del Cuadro 1 con vi10a,regla del Cuadro 1 (oficial)
+nbi_sin_recepcion,Pobreza por NBI sin recepción del agua (sensibilidad),int64,objetivo alternativo,,
+c_dep,Carencia: dependencia económica,int64,componente (no predictor),sintaxis INEC,"ESCOLA, CONDACT1"
+c_esc,Carencia: niños de 6 a 12 años que no asisten,int64,componente (no predictor),p07,P15
+c_mat,Carencia: materiales deficitarios (piso o paredes),int64,componente (no predictor),"vi04a, vi05a","V07, V05"
+c_hac,Carencia: hacinamiento,int64,componente (no predictor),numper / vi07,personas / H01
+c_ser_rec,"Carencia: servicios básicos (excretas, fuente o recepción)",int64,componente (no predictor),"vi09, vi10, vi10a","V11, V10, V09"
+s_excretas,Subcomponente: eliminación de excretas,int64,componente (no predictor),vi09,V11
+s_fuente_comun,Subcomponente: fuente de agua,int64,componente (no predictor),vi10,V10
+s_recepcion,Subcomponente: recepción del agua,int64,componente (no predictor),vi10a,V09
+n_personas,Número de miembros del hogar (insumo del NBI; para tasas por persona),int64,descriptivo (no predictor),conteo de personas,conteo de personas
