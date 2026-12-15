@@ -4,3 +4,10 @@ datos/intermedios/
 # Archivos temporales
 .ipynb_checkpoints/
 __pycache__/
+
+# Modelos entrenados por AutoGluon (unos 2 GB; se regeneran al ejecutar la PoC)
+modelos_ag/
+AutogluonModels/
+
+# Entorno virtual local
+.venv/
