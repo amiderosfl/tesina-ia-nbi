@@ -1,7 +1,7 @@
 # De la encuesta al censo: transferibilidad de modelos de aprendizaje automático para clasificar la pobreza por NBI en Ecuador (ENEMDU-CPV 2022)
 
-**Autor:** Andrés Mideros-Mora · **Paralelo:** A, subgrupo A2 · **Fecha:** 18/12/2026  
-Taller de tesina I — Especialización en IA y Analítica de Datos para las Ciencias Sociales, FLACSO Ecuador
+**Autor:** Andrés Mideros-Mora [amiderosfl@flacso.edu.ec] 
+Tesina — Especialización en IA y Analítica de Datos para las Ciencias Sociales, FLACSO Ecuador
 
 **Pregunta de investigación:** ¿Con qué precisión los modelos de clasificación supervisada entrenados en la ENEMDU 2022, con predictores armonizados que excluyen los componentes del NBI, reproducen la pobreza por NBI observada en el CPV 2022 en hogares y territorios, y en qué territorios y grupos de población se concentra su error?
 
