@@ -1,8 +1,8 @@
 autogluon.tabular==1.6.3
 autogluon.core==1.6.3
-xgboost-cpu==3.3.0
-scikit-learn==1.9.1
-pandas==2.3.3
-numpy==2.5.3
-pyarrow==24.0.0
-matplotlib==3.11.2
+xgboost==3.4.1
+scikit-learn==1.6.1
+pandas==2.2.3
+numpy==2.4.6
+pyarrow==23.0.1
+matplotlib==3.10.0
