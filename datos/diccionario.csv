@@ -4,6 +4,7 @@ fuente,Fuente de datos,object,identificador,ENEMDU 2022,CPV 2022 Quito
 provincia,"Código de provincia (DPA, 2 dígitos)",object,territorio,ciudad[:2],PARROQ[:2]
 canton,"Código de cantón (DPA, 4 dígitos); grupos de la validación cruzada",object,territorio,ciudad[:4],PARROQ[:4]
 parroquia,"Código de parroquia (DPA, 6 dígitos)",object,territorio,ciudad,PARROQ
+upm,Código de conglomerado o UPM del INEC; grupos de la validación en Quito,string,territorio,upm,no disponible
 zona,Código de zona censal (parroquia + zona),string,territorio,no disponible,PARROQ + I04
 sector,Código de sector censal (parroquia + zona + sector),string,territorio,no disponible,PARROQ + I04 + I05
 mes,Mes de la visita conservada,int64,descriptivo,mes,no aplica
@@ -29,6 +30,19 @@ ctx_afro,% de personas de la parroquia que se autoidentifican afroecuatorianas,f
 ctx_superior,% de personas de 25 años o más de la parroquia con educación superior (P17R ≥ 8),float64,"predictor E2 (contexto parroquial, CPV 2022)",unión por ciudad,unión por PARROQ
 ctx_agro,% de ocupados de 15 años o más de la parroquia en agricultura (RAMA1 = 1),float64,"predictor E2 (contexto parroquial, CPV 2022)",unión por ciudad,unión por PARROQ
 ctx_log_hogares,Logaritmo del número de hogares de la parroquia,float64,"predictor E2 (contexto parroquial, CPV 2022)",unión por ciudad,unión por PARROQ
+ctx_montuvio,% de personas de la parroquia que se autoidentifican montuvias,float64,"sensibilidad (contexto parroquial, CPV 2022)",unión por ciudad,P11R = 3
+ctx_log_densidad,Logaritmo de las personas por km² de la parroquia,float64,"sensibilidad (contexto parroquial, CPV 2022)",unión por ciudad,CapaSectores.zip
+cg_jef_femenina,Proporción de hogares vecinos con jefatura femenina,float32,E2c (contexto a menor escala),otros hogares de la UPM,"otros hogares del sector, al azar"
+cg_edad,Edad media de la jefatura en los hogares vecinos,float32,E2c (contexto a menor escala),otros hogares de la UPM,"otros hogares del sector, al azar"
+cg_indigena,Proporción de hogares vecinos con jefatura indígena,float32,E2c (contexto a menor escala),otros hogares de la UPM,"otros hogares del sector, al azar"
+cg_techo_no_hormigon,Proporción de hogares vecinos con techo distinto de hormigón,float32,E2c (contexto a menor escala),otros hogares de la UPM,"otros hogares del sector, al azar"
+cg_techo_malo,Proporción de hogares vecinos con techo en mal estado,float32,E2c (contexto a menor escala),otros hogares de la UPM,"otros hogares del sector, al azar"
+cg_lena,Proporción de hogares vecinos que cocinan con leña o carbón,float32,E2c (contexto a menor escala),otros hogares de la UPM,"otros hogares del sector, al azar"
+cg_sin_cocina,Proporción de hogares vecinos sin cocina exclusiva,float32,E2c (contexto a menor escala),otros hogares de la UPM,"otros hogares del sector, al azar"
+cg_arrendada,Proporción de hogares vecinos en vivienda arrendada,float32,E2c (contexto a menor escala),otros hogares de la UPM,"otros hogares del sector, al azar"
+jefe_escol,Años de escolaridad de la persona de referencia,float64,E3a (insumo del NBI),"p10a, p10b (sintaxis INEC)",ESCOLA
+n_ninos_6_12,Número de niñas y niños de 6 a 12 años,int64,E3b (insumo del NBI),p03,P03
+nbi_esc3,Pobreza por NBI con escolaridad de la jefatura de 3 años o menos (sensibilidad),int64,objetivo alternativo,,
 nbi,"Pobreza por NBI armonizada, con recepción del agua (1 = pobre)",int64,variable objetivo,regla del Cuadro 1 con vi10a,regla del Cuadro 1 (oficial)
 nbi_sin_recepcion,Pobreza por NBI sin recepción del agua (sensibilidad),int64,objetivo alternativo,,
 c_dep,Carencia: dependencia económica,int64,componente (no predictor),sintaxis INEC,"ESCOLA, CONDACT1"
@@ -37,6 +51,6 @@ c_mat,Carencia: materiales deficitarios (piso o paredes),int64,componente (no pr
 c_hac,Carencia: hacinamiento,int64,componente (no predictor),numper / vi07,personas / H01
 c_ser_rec,"Carencia: servicios básicos (excretas, fuente o recepción)",int64,componente (no predictor),"vi09, vi10, vi10a","V11, V10, V09"
 s_excretas,Subcomponente: eliminación de excretas,int64,componente (no predictor),vi09,V11
-s_fuente_comun,Subcomponente: fuente de agua,int64,componente (no predictor),vi10,V10
+s_fuente_comun,Subcomponente: fuente de agua,int64,componente (no predictor),vi10 (incluye pila o llave pública),V10
 s_recepcion,Subcomponente: recepción del agua,int64,componente (no predictor),vi10a,V09
-n_personas,Número de miembros del hogar (insumo del NBI; para tasas por persona),int64,descriptivo (no predictor),conteo de personas,conteo de personas
+n_personas,Número de miembros del hogar (también para tasas por persona),int64,E3b (insumo del NBI),conteo de personas,conteo de personas
