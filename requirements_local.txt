@@ -1,0 +1,10 @@
+# Entorno local (VS Code, Python 3.14): 00_preparacion_datos.ipynb y 01_modelos_lineales.ipynb
+numpy==2.5.5
+pandas==2.3.3
+pyarrow==26.0.1
+scipy==1.18.1
+scikit-learn==1.10.0
+statsmodels==0.15.0
+joblib==1.6.0
+matplotlib==3.11.2
+ipykernel==7.4.0
