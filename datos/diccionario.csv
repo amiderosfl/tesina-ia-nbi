@@ -18,6 +18,15 @@ combustible,Combustible principal para cocinar,object,predictor E2 (hogar),vi08:
 electricidad_red,Energía eléctrica de la red pública,object,predictor E2 (hogar),vi12 = 1,V12 = 1
 cocina_exclusiva,Cuarto o espacio exclusivo para cocinar,object,predictor E2 (hogar),vi07b,H02
 tenencia,"Tenencia de la vivienda (propia, arrendada, cedida u otra)",object,predictor E2 (hogar),vi14: 1-2 arrendada; 3-4 propia; 5-7 cedida u otra,H09: 1-3 propia; 4 arrendada; 5-6 cedida u otra
+jefe_conyugal,Estado conyugal de la persona de referencia,object,predictor E2 (hogar),"p06: 1, 5 unida o casada; 2-4 separada, divorciada o viuda; 6 soltera","P31: 1, 5; 2-4; 6"
+jefe_ocupacion,Categoría de ocupación de la persona de referencia (15 años o más),object,predictor E2 (hogar),p42: 1 público; 2-3 privado; 4 jornalero; 5 patrono; 6 cuenta propia; 7-9 no remunerado; 10 doméstico,"P29: 2 público; 1 privado; 3 jornalero; 5, 7 patrono o socio; 6 cuenta propia; 8 no remunerado; 4 doméstico; 9 se ignora"
+otros_escol_max,Mayor escolaridad de los demás miembros de 18 años o más (0 si no hay),float64,predictor E2 (hogar),"p10a, p10b (sintaxis INEC)",ESCOLA
+sin_otros_adultos,El hogar no tiene otros miembros de 18 años o más,object,predictor E2 (hogar),p03,P03
+aporta_seguro,Algún miembro de 15 años o más aporta a la seguridad social,object,predictor E2 (hogar),p61b1: 1-4,"P30: 1-5 (9, se ignora, cuenta como no)"
+n_menores_6,Número de menores de 6 años,int64,predictor E2 (hogar),p03,P03
+n_65_mas,Número de personas de 65 años o más,int64,predictor E2 (hogar),p03,P03
+jefe_rama,"Rama de actividad de la persona de referencia (CIIU, agrupada)",object,"E3d (no cumple la regla de 0,30)",rama1,RAMA1 (99: se ignora)
+n_cuartos,"Número de cuartos, sin cocina, baños ni negocio",int64,"E3e (no cumple la regla de 0,30)",vi06 (del hogar),V15 (de la vivienda)
 tipo_parroquia,Cabecera cantonal o parroquia rural,object,predictor E2 (territorio),ciudad termina en 50,PARROQ termina en 50
 region,Región natural según la provincia,object,predictor E2 (territorio),ciudad[:2],PARROQ[:2]
 ctx_internet,% de hogares de la parroquia con internet fijo (H1004),float64,"predictor E2 (contexto parroquial, CPV 2022)",unión por ciudad,unión por PARROQ
