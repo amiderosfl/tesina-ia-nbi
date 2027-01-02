@@ -42,6 +42,7 @@ cg_sin_cocina,Proporción de hogares vecinos sin cocina exclusiva,float32,E2c (c
 cg_arrendada,Proporción de hogares vecinos en vivienda arrendada,float32,E2c (contexto a menor escala),otros hogares de la UPM,"otros hogares del sector, al azar"
 jefe_escol,Años de escolaridad de la persona de referencia,float64,E3a (insumo del NBI),"p10a, p10b (sintaxis INEC)",ESCOLA
 n_ninos_6_12,Número de niñas y niños de 6 a 12 años,int64,E3b (insumo del NBI),p03,P03
+nna_no_asiste,"Alguna niña, niño o adolescente de 6 a 17 años no asiste a clases",int64,E3c (insumo parcial del NBI: 6 a 12 años),"p03, p07 = 2","P03, P15 = 2"
 nbi_esc3,Pobreza por NBI con escolaridad de la jefatura de 3 años o menos (sensibilidad),int64,objetivo alternativo,,
 nbi,"Pobreza por NBI armonizada, con recepción del agua (1 = pobre)",int64,variable objetivo,regla del Cuadro 1 con vi10a,regla del Cuadro 1 (oficial)
 nbi_sin_recepcion,Pobreza por NBI sin recepción del agua (sensibilidad),int64,objetivo alternativo,,
